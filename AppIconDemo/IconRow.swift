@@ -14,17 +14,21 @@
 
 import SwiftUI
 
+// A single row in the icon picker list — purely presentational, all
+// state lives in IconStore and is passed in from IconPickerView.
 struct IconRow: View {
     let option: AppIconOption
     let isCurrent: Bool
     var body: some View {
         HStack(spacing: 16){
+            // Uses the plain "Preview-*" imageset, not the .appiconset —
+            // see the comment on AppIconOption.previewAsset for why.
             Image(option.previewAsset)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 60, height: 60)
                 .clipShape(.rect(cornerRadius: 14, style: .continuous))
-            
+
             Text(option.displayName)
                 .font(.headline)
             Spacer()
@@ -35,9 +39,11 @@ struct IconRow: View {
             }
         }
         .padding(.vertical, 4)
+        // Makes the entire row tappable, including the Spacer, rather
+        // than just the parts with visible content.
         .contentShape(.rect)
-        
-        
+
+
     }
 }
 

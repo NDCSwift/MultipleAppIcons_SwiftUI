@@ -14,6 +14,9 @@
 
 import SwiftUI
 
+// App entry point. No extra setup is needed for alternate icons here —
+// as long as the icon sets exist in Assets.xcassets and Xcode has
+// generated the matching Info.plist entries, UIKit handles the rest.
 @main
 struct AppIconDemoApp: App {
     var body: some Scene {
